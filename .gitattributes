@@ -1,0 +1,2 @@
+data/manifest/*.csv -text
+data/manifest/*.json -text
