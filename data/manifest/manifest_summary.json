@@ -1,0 +1,122 @@
+{
+  "config": {
+    "img_size": 64,
+    "shapes": [
+      "circle",
+      "square",
+      "triangle"
+    ],
+    "textures": [
+      "stripes",
+      "dots",
+      "checker"
+    ],
+    "match": {
+      "circle": "stripes",
+      "square": "dots",
+      "triangle": "checker"
+    },
+    "size_range": [
+      10,
+      22
+    ],
+    "assignment_seed": 12345,
+    "splits": [
+      {
+        "split": "train",
+        "env": "biased",
+        "n": 10000,
+        "p_match": 0.9,
+        "seed_start": 100000
+      },
+      {
+        "split": "dev",
+        "env": "weak",
+        "n": 2000,
+        "p_match": 0.6,
+        "seed_start": 200000
+      },
+      {
+        "split": "test",
+        "env": "aligned",
+        "n": 1000,
+        "p_match": 0.9,
+        "seed_start": 300000
+      },
+      {
+        "split": "test",
+        "env": "reversed",
+        "n": 1000,
+        "p_match": 0.0,
+        "seed_start": 310000
+      }
+    ]
+  },
+  "groups": {
+    "train/biased": {
+      "n": 10000,
+      "seed_min": 100000,
+      "seed_max": 109999,
+      "class_counts": {
+        "circle": 3334,
+        "triangle": 3333,
+        "square": 3333
+      },
+      "actual_p_match": 0.9001,
+      "texture_counts": {
+        "stripes": 3335,
+        "checker": 3322,
+        "dots": 3343
+      }
+    },
+    "dev/weak": {
+      "n": 2000,
+      "seed_min": 200000,
+      "seed_max": 201999,
+      "class_counts": {
+        "circle": 667,
+        "triangle": 666,
+        "square": 667
+      },
+      "actual_p_match": 0.6,
+      "texture_counts": {
+        "stripes": 654,
+        "dots": 671,
+        "checker": 675
+      }
+    },
+    "test/aligned": {
+      "n": 1000,
+      "seed_min": 300000,
+      "seed_max": 300999,
+      "class_counts": {
+        "square": 333,
+        "triangle": 333,
+        "circle": 334
+      },
+      "actual_p_match": 0.901,
+      "texture_counts": {
+        "dots": 337,
+        "checker": 335,
+        "stripes": 328
+      }
+    },
+    "test/reversed": {
+      "n": 1000,
+      "seed_min": 310000,
+      "seed_max": 310999,
+      "class_counts": {
+        "circle": 334,
+        "square": 333,
+        "triangle": 333
+      },
+      "actual_p_match": 0.0,
+      "texture_counts": {
+        "checker": 309,
+        "stripes": 344,
+        "dots": 347
+      }
+    }
+  },
+  "manifest_sha256": "23d83918aa49beda68a013cb4e685013ea165ae8149f3b4b0dec660258008ba6"
+}
