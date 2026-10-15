@@ -1,5 +1,5 @@
 {
-  "render_sec_14000": 19.0,
+  "render_sec_14000": 19.6,
   "pairs_sec_10": 0.4,
   "torch": "2.11.0+cu130",
   "gpu": "Tesla T4"

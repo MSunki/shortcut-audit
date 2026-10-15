@@ -7,29 +7,29 @@
   "n_params": 241923,
   "device": "cuda",
   "gpu": "Tesla T4",
-  "sec_per_epoch": 2.6260367929935455,
+  "sec_per_epoch": 2.8368215560913086,
   "groups": {
     "dev/weak": {
       "n": 2000,
       "accuracy": 1.0,
-      "eval_sec": 0.20000147819519043
+      "eval_sec": 0.21684932708740234
     },
     "test/aligned": {
       "n": 1000,
       "accuracy": 0.9980000257492065,
-      "eval_sec": 0.0977318286895752
+      "eval_sec": 0.10324859619140625
     },
     "test/reversed": {
       "n": 1000,
-      "accuracy": 0.996999979019165,
-      "eval_sec": 0.0983743667602539
+      "accuracy": 0.9959999918937683,
+      "eval_sec": 0.10751986503601074
     }
   },
   "swap_test_aligned": {
     "n_swaps": 1996,
     "flip_rate": 0.0,
-    "mean_true_prob_drop": 0.0001107824589303118,
+    "mean_true_prob_drop": -0.00030327858571299094,
     "n_correct_source": 998,
-    "sec": 0.9812123775482178
+    "sec": 0.924727201461792
   }
 }
