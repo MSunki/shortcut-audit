@@ -1,3 +1,5 @@
 refs/
 data/images/
 data/masks/
+.venv/
+__pycache__/
