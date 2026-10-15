@@ -1,0 +1,11 @@
+source_id,shape,label,orig_bg,new_bg,mask_identical,foreground_identical,background_changed,passed
+tr_00001,circle,0,stripes,dots,True,True,True,True
+tr_00002,triangle,2,checker,stripes,True,True,True,True
+tr_00003,circle,0,checker,stripes,True,True,True,True
+tr_00004,circle,0,stripes,dots,True,True,True,True
+tr_00005,square,1,dots,checker,True,True,True,True
+tr_00006,square,1,dots,checker,True,True,True,True
+tr_00007,triangle,2,checker,stripes,True,True,True,True
+tr_00008,circle,0,stripes,dots,True,True,True,True
+tr_00009,square,1,dots,checker,True,True,True,True
+tr_00010,triangle,2,checker,stripes,True,True,True,True
