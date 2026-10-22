@@ -12,7 +12,7 @@ import os
 import numpy as np
 from PIL import Image
 
-from render_images import render
+from src.render_images import render
 
 TEXTURES = ["stripes", "dots", "checker"]
 
