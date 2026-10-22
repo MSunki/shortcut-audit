@@ -17,8 +17,8 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from train_pilot import SmallCNN, build_tensor
-from render_images import render
+from src.train_pilot import SmallCNN, build_tensor
+from src.render_images import render
 
 TEXTURES = ("stripes", "dots", "checker")
 
