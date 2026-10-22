@@ -34,7 +34,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from render_images import render
+from src.render_images import render
 
 TEXTURES = ["stripes", "dots", "checker"]
 CONTROL_SALT = 7_777_777  # makes the control's random textures independent of generation seeds
