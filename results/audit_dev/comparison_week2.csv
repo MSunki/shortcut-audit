@@ -1,0 +1,8 @@
+,Biased CNN (correct only),Control CNN (correct only),Biased CNN (all 200)
+confidence,0.8987,0.9966,0.859
+foreground_mass,0.3022,0.3456,0.2653
+mask_area,0.1585,0.1543,0.1543
+mass_over_chance,2.5998,2.8672,2.2154
+background_sensitivity,0.4902,0.0006,0.533
+swap_flip_fraction,0.5753,0.0,0.675
+hybrid_risk,0.595,0.3275,0.6342

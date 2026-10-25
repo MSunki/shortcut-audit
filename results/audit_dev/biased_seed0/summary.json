@@ -3,8 +3,8 @@
   "device": "cuda",
   "n_dev_images": 200,
   "dev_accuracy": 0.73,
-  "mean_foreground_mass": 0.27164166565360454,
-  "mean_swap_flip_fraction": 0.6625,
+  "mean_foreground_mass": 0.2652857619953276,
+  "mean_swap_flip_fraction": 0.675,
   "n_zero_gradcam": 3,
   "note": "Prototype scores only; no validated flagging criterion or final test evaluation."
 }
