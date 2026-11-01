@@ -2,15 +2,16 @@
 Intervention-based shortcut criterion: the ground truth the auditor is scored against.
 
 For every correctly classified image, re-render it with each *other* background texture at
-each of the 8 texture phases (2 textures x 8 phases = 16 swaps). Shape, size, position,
-colour and rotation stay pixel-identical, so only the background changes.
+each texture phase EXCEPT the image's own (2 textures x 7 phases = 14 swaps). Shape, size,
+position, colour and rotation stay pixel-identical, so only the background changes.
 
 A correct prediction is labelled SHORTCUT-RELIANT if
     any swap changes the predicted class, OR
     the largest drop in true-class probability exceeds --threshold (declared: 0.5).
 
-The criterion uses a larger swap budget (16 swaps, all phases) than the auditor's
-background-sensitivity feature, so the auditor is not simply re-measuring its own input.
+The auditor's background-sensitivity feature uses the 2 other textures at the image's OWN
+phase. Excluding that phase here makes the two swap sets disjoint, so the auditor is never
+scored against the very swaps it measured (a flip it sees does not label the image by itself).
 
 Usage:
     python -m src.shortcut_criterion --checkpoint .../biased_seed0.pt \
@@ -45,10 +46,13 @@ def read_ids(path):
 def swap_images(row):
     """All object-preserving background swaps for one manifest row."""
     out = []
+    own_phase = int(row["texture_phase"])
     for tex in TEXTURES:
         if tex == row["bg_texture"]:
             continue
         for ph in PHASES:
+            if ph == own_phase:  # reserved for the auditor's own swaps
+                continue
             img, _ = render(row, bg_texture=tex, texture_phase=ph)
             out.append(img)
     return out
@@ -127,7 +131,8 @@ def main():
     meta = {"checkpoint": a.checkpoint, "n_images": len(results), "n_correct": len(correct),
             "n_shortcut_reliant": sum(r["shortcut_reliant"] for r in correct),
             "threshold": a.threshold, "textures": TEXTURES, "phases": PHASES,
-            "swaps_per_image": 2 * len(PHASES), "seconds": round(sec, 2),
+            "swaps_per_image": 2 * (len(PHASES) - 1),
+            "excluded": "the image's own texture phase (used by the auditor)", "seconds": round(sec, 2),
             "device": str(device),
             "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None,
             "peak_gpu_mem_mb": round(torch.cuda.max_memory_allocated() / 2**20, 1)
