@@ -1,0 +1,28 @@
+{
+  "checkpoint": "/content/drive/MyDrive/shortcut-audit-runs/pilot/control_seed0.pt",
+  "n_images": 2000,
+  "n_correct": 2000,
+  "n_shortcut_reliant": 4,
+  "threshold": 0.5,
+  "textures": [
+    "stripes",
+    "dots",
+    "checker"
+  ],
+  "phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "swaps_per_image": 14,
+  "excluded": "the image's own texture phase (used by the auditor)",
+  "seconds": 16.12,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "peak_gpu_mem_mb": 167.4
+}

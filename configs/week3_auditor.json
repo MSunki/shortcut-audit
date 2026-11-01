@@ -1,0 +1,88 @@
+{
+  "protocol": {
+    "split_at": 1000,
+    "fit_and_threshold_on": "dev-A",
+    "report_on": "dev-B",
+    "audited": "correct predictions only",
+    "bootstrap_resamples": 1000,
+    "rng_seed": 0
+  },
+  "inputs": {
+    "biased_audit": "/content/drive/MyDrive/shortcut-audit-runs/week3/audit_full_dev/biased_seed0/dev_audit_scores.csv",
+    "biased_criterion": "/content/drive/MyDrive/shortcut-audit-runs/week3/criterion/biased_seed0_criterion.csv",
+    "control_audit": "/content/drive/MyDrive/shortcut-audit-runs/week3/audit_full_dev/control_seed0/dev_audit_scores.csv",
+    "control_criterion": "/content/drive/MyDrive/shortcut-audit-runs/week3/criterion/control_seed0_criterion.csv",
+    "out": "/content/drive/MyDrive/shortcut-audit-runs/week3/eval_seed0",
+    "figure": true
+  },
+  "weights_devA": {
+    "hybrid_fitted": {
+      "features": [
+        "attribution_only",
+        "swap_only"
+      ],
+      "coef": [
+        -0.1637,
+        13.5793
+      ],
+      "intercept": -2.534
+    },
+    "ablate_localization": {
+      "features": [
+        "swap_only"
+      ],
+      "coef": [
+        13.5808
+      ],
+      "intercept": -2.6611
+    },
+    "ablate_sensitivity": {
+      "features": [
+        "attribution_only"
+      ],
+      "coef": [
+        4.4773
+      ],
+      "intercept": -3.648
+    },
+    "ablate_rescaling": {
+      "features": [
+        "attribution_unscaled",
+        "swap_only"
+      ],
+      "coef": [
+        0.5424,
+        13.5821
+      ],
+      "intercept": -3.0087
+    }
+  },
+  "thresholds_devA": {
+    "confidence_only": 0.01132822036743164,
+    "attribution_only": 0.8762093630704013,
+    "swap_only": 0.1446613371372223,
+    "hybrid_equal": 0.4679599849719503,
+    "hybrid_fitted": 0.34643294104528155,
+    "ablate_localization": 0.33260056567705387,
+    "ablate_sensitivity": 0.5683289636237527,
+    "ablate_rescaling": 0.3659282070415357
+  },
+  "label_counts": {
+    "biased/A": {
+      "n": 731,
+      "reliant": 658
+    },
+    "biased/B": {
+      "n": 741,
+      "reliant": 647
+    },
+    "control/A": {
+      "n": 1000,
+      "reliant": 4
+    },
+    "control/B": {
+      "n": 1000,
+      "reliant": 0
+    }
+  }
+}

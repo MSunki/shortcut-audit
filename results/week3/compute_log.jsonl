@@ -1,0 +1,4 @@
+{"tag": "audit_biased_seed0_dev2000", "module": "src.grad_cam_auditor", "seconds": 8.65, "peak_gpu_mem_mb": 260.3, "gpu": "Tesla T4", "precision": "fp32"}
+{"tag": "audit_control_seed0_dev2000", "module": "src.grad_cam_auditor", "seconds": 5.74, "peak_gpu_mem_mb": 260.3, "gpu": "Tesla T4", "precision": "fp32"}
+{"tag": "criterion_biased_seed0_dev2000", "module": "src.shortcut_criterion", "seconds": 12.62, "peak_gpu_mem_mb": 167.4, "gpu": "Tesla T4", "precision": "fp32"}
+{"tag": "criterion_control_seed0_dev2000", "module": "src.shortcut_criterion", "seconds": 16.49, "peak_gpu_mem_mb": 167.4, "gpu": "Tesla T4", "precision": "fp32"}
