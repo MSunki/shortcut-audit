@@ -159,6 +159,8 @@ def run(args):
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     random.seed(args.seed)
+    torch.backends.cudnn.deterministic = True  
+    torch.backends.cudnn.benchmark = False    
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"device: {device}"
           + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else ""))
