@@ -1,0 +1,39 @@
+{
+  "gpu": "Tesla T4",
+  "precision": "fp32",
+  "image_resolution": "64x64",
+  "train_batch_size": 128,
+  "epochs": 8,
+  "sec_per_epoch": 2.64,
+  "audit_sec_per_2000": 7.2,
+  "criterion_sec_per_2000": 14.6,
+  "peak_gpu_mem_mb": 260.3,
+  "estimated_total_gpu_hours": 0.322,
+  "with_50pct_debug_margin": 0.483,
+  "plan": [
+    {
+      "item": "train main (2 models x 3 seeds)",
+      "runs": 6,
+      "sec_per_run": 21.1,
+      "gpu_hours": 0.035
+    },
+    {
+      "item": "train shortcut-strength ablation (4 strengths x 3 seeds)",
+      "runs": 12,
+      "sec_per_run": 21.1,
+      "gpu_hours": 0.07
+    },
+    {
+      "item": "audit+criterion main (6 models x dev+test)",
+      "runs": 12,
+      "sec_per_run": 21.8,
+      "gpu_hours": 0.072
+    },
+    {
+      "item": "audit+criterion ablation (12 models x dev+test)",
+      "runs": 24,
+      "sec_per_run": 21.8,
+      "gpu_hours": 0.145
+    }
+  ]
+}
