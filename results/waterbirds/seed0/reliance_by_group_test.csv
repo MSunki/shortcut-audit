@@ -1,0 +1,11 @@
+model,group,n,accuracy,shortcut_reliant_among_correct,correct_and_robust_rate,same_place_flip_rate
+biased,landbird_land,150,0.987,0.527,0.467,0.003
+biased,landbird_water,150,0.687,0.029,0.667,0.209
+biased,waterbird_land,150,0.36,0.037,0.347,0.273
+biased,waterbird_water,150,0.9,0.741,0.233,0.039
+control,landbird_land,150,0.933,0.05,0.887,0.018
+control,landbird_water,150,0.94,0.071,0.873,0.012
+control,waterbird_land,150,0.833,0.184,0.68,0.04
+control,waterbird_water,150,0.867,0.115,0.767,0.056
+biased,ALL,600,0.733,0.416,0.428,0.095
+control,ALL,600,0.893,0.103,0.802,0.031

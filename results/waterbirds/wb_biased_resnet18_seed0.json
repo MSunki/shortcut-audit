@@ -1,0 +1,78 @@
+{
+  "model": "biased",
+  "arch": "resnet18",
+  "seed": 0,
+  "epochs": 5,
+  "n_train": 4792,
+  "train_label_background_match": 0.9503,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "batch_size": 64,
+  "amp": true,
+  "train_minutes": 2.5,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.266,
+      "train_acc": 0.8972,
+      "sec": 34.0,
+      "val_acc": 0.7348,
+      "val_worst_group": 0.3008
+    },
+    {
+      "epoch": 2,
+      "loss": 0.1248,
+      "train_acc": 0.9573,
+      "sec": 29.6,
+      "val_acc": 0.8098,
+      "val_worst_group": 0.2632
+    },
+    {
+      "epoch": 3,
+      "loss": 0.1033,
+      "train_acc": 0.9624,
+      "sec": 28.0,
+      "val_acc": 0.779,
+      "val_worst_group": 0.3609
+    },
+    {
+      "epoch": 4,
+      "loss": 0.0963,
+      "train_acc": 0.9688,
+      "sec": 28.2,
+      "val_acc": 0.8032,
+      "val_worst_group": 0.3308
+    },
+    {
+      "epoch": 5,
+      "loss": 0.0948,
+      "train_acc": 0.9675,
+      "sec": 30.5,
+      "val_acc": 0.8032,
+      "val_worst_group": 0.3308
+    }
+  ],
+  "gpu": "Tesla T4",
+  "peak_gpu_mem_mb": 1162.4,
+  "torch": "2.14.1+cu130",
+  "val": {
+    "accuracy": 0.8032,
+    "worst_group_accuracy": 0.3308,
+    "group_accuracy": {
+      "landbird_land": 1.0,
+      "landbird_water": 0.7103,
+      "waterbird_land": 0.3308,
+      "waterbird_water": 0.9098
+    }
+  },
+  "test": {
+    "accuracy": 0.8061,
+    "worst_group_accuracy": 0.3489,
+    "group_accuracy": {
+      "landbird_land": 0.9947,
+      "landbird_water": 0.7177,
+      "waterbird_land": 0.3489,
+      "waterbird_water": 0.9112
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{"tag": "wb_train_biased_seed0", "module": "src.waterbirds_train", "seconds": 181.19, "peak_gpu_mem_mb": 1162.4, "gpu": "Tesla T4", "precision": "fp32"}
+{"tag": "wb_train_control_seed0", "module": "src.waterbirds_train", "seconds": 129.47, "peak_gpu_mem_mb": 1162.4, "gpu": "Tesla T4", "precision": "fp32"}
+{"tag": "wb_audit_biased_seed0_val", "module": "src.waterbirds_audit", "seconds": 62.62, "peak_gpu_mem_mb": 519.0, "gpu": "Tesla T4", "precision": "fp32"}
+{"tag": "wb_audit_biased_seed0_test", "module": "src.waterbirds_audit", "seconds": 90.81, "peak_gpu_mem_mb": 519.0, "gpu": "Tesla T4", "precision": "fp32"}
+{"tag": "wb_audit_control_seed0_val", "module": "src.waterbirds_audit", "seconds": 64.64, "peak_gpu_mem_mb": 519.0, "gpu": "Tesla T4", "precision": "fp32"}
+{"tag": "wb_audit_control_seed0_test", "module": "src.waterbirds_audit", "seconds": 92.23, "peak_gpu_mem_mb": 519.0, "gpu": "Tesla T4", "precision": "fp32"}

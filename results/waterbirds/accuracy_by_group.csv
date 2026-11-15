@@ -1,0 +1,5 @@
+model,seed,split,accuracy,worst_group,landbird_land,landbird_water,waterbird_land,waterbird_water
+biased,0,val,0.8032,0.3308,1.0,0.7103,0.3308,0.9098
+biased,0,test,0.8061,0.3489,0.9947,0.7177,0.3489,0.9112
+control,0,val,0.9233,0.7669,0.9593,0.9571,0.7669,0.8346
+control,0,test,0.9311,0.8162,0.965,0.9556,0.8162,0.8411
