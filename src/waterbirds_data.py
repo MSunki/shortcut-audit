@@ -40,17 +40,35 @@ PLACES = {0: "land", 1: "water"}
 
 
 # ------------------------------------------------------------------ download
-def _download(url, dest):
+def _download(url, dest, attempts=3):
+    """Stream a file to dest. Sends a browser-like User-Agent: some data portals (e.g. Caltech's)
+    answer 403 Forbidden to Python's default client."""
+    import shutil
+    import time
     dest = Path(dest)
     if dest.exists() and dest.stat().st_size > 0:
         print(f"already downloaded: {dest.name}")
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
-    print(f"downloading {url}")
     tmp = dest.with_suffix(dest.suffix + ".part")
-    urllib.request.urlretrieve(url, tmp)
-    tmp.rename(dest)
-    return dest
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                      "Chrome/124.0 Safari/537.36",
+        "Accept": "*/*"})
+    for i in range(1, attempts + 1):
+        try:
+            print(f"downloading {url} (attempt {i})")
+            with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f, length=1 << 20)
+            tmp.rename(dest)
+            print(f"  saved {dest.name} ({dest.stat().st_size / 2**20:.0f} MB)")
+            return dest
+        except Exception as e:  # network hiccup or refusal: retry, then give up with a clear message
+            print(f"  failed: {e}")
+            if i == attempts:
+                raise RuntimeError(f"Could not download {url}. Try opening it in a browser, upload the "
+                                   f"file to Drive, and place it at {dest}.") from e
+            time.sleep(5 * i)
 
 
 def _extract(archive, out_dir):
