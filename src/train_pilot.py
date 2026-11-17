@@ -1,27 +1,3 @@
-"""
-Pilot (checklist step 5): is the shortcut measurable, and what will the full study cost?
-
-Trains two small CNNs on the frozen manifest:
-  biased   - training images exactly as listed (90% background/shape correlation)
-  control  - same training images, background texture re-drawn uniformly at random
-             (negative control: background carries no label information)
-
-Then reports, for each model:
-  - accuracy on dev/weak, test/aligned, test/reversed
-  - background-swap sensitivity on correctly classified test/aligned images:
-    re-render the image with each other texture (shape, size, position, colour unchanged)
-    and measure how often the prediction flips and how much the true-class probability drops
-  - seconds per training epoch and per evaluation pass (for the cost estimate)
-
-Usage:
-    python train_pilot.py --model biased  --epochs 8 --out results/pilot
-    python train_pilot.py --model control --epochs 8 --out results/pilot
-    python train_pilot.py --summarize --out results/pilot
-
-Images are rendered in memory from manifest.csv with render_images.render(), so no PNGs
-need to exist. They are pixel-identical to the files render_images.py writes.
-"""
-
 import argparse
 import csv
 import json
@@ -37,22 +13,33 @@ import torch.nn.functional as F
 from src.render_images import render
 
 TEXTURES = ["stripes", "dots", "checker"]
-CONTROL_SALT = 7_777_777  # makes the control's random textures independent of generation seeds
+CONTROL_SALT = 7_777_777  
+STRENGTH_SALT = 9_999_991  
+MATCH = {"circle": "stripes", "square": "dots", "triangle": "checker"}
 
 
-# ------------------------------------------------------------------- data
 def load_rows(manifest):
     with open(manifest) as f:
         return list(csv.DictReader(f))
 
 
 def control_texture(row):
-    """Deterministic, label-independent texture for the randomized-background control."""
     return random.Random(int(row["seed"]) + CONTROL_SALT).choice(TEXTURES)
 
 
+def strength_textures(rows, p_match):
+    rng = random.Random(STRENGTH_SALT)
+    tex = [None] * len(rows)
+    for shape in sorted({r["shape"] for r in rows}):
+        idx = sorted((i for i, r in enumerate(rows) if r["shape"] == shape), key=lambda i: int(rows[i]["seed"]))
+        rng.shuffle(idx)
+        k = round(p_match * len(idx))
+        for j, i in enumerate(idx):
+            tex[i] = MATCH[shape] if j < k else rng.choice([t for t in TEXTURES if t != MATCH[shape]])
+    return tex
+
+
 def build_tensor(rows, textures=None):
-    """Render rows -> (N,3,64,64) float tensor in [0,1], labels, masks."""
     imgs, masks = [], []
     for i, r in enumerate(rows):
         img, m = render(r, bg_texture=None if textures is None else textures[i])
@@ -63,10 +50,7 @@ def build_tensor(rows, textures=None):
     return x, y, torch.from_numpy(np.stack(masks))
 
 
-# ------------------------------------------------------------------ model
 class SmallCNN(nn.Module):
-    """4 conv blocks -> global average pool -> linear.
-    `self.last_conv` is the layer to hook for Grad-CAM later (8x8 feature map)."""
 
     def __init__(self, n_classes=3, width=32):
         super().__init__()
@@ -76,10 +60,10 @@ class SmallCNN(nn.Module):
             return nn.Sequential(nn.Conv2d(cin, cout, 3, padding=1),
                                  nn.BatchNorm2d(cout), nn.ReLU(inplace=True))
 
-        self.b1 = block(3, w)          # 64x64
-        self.b2 = block(w, 2 * w)      # 32x32 after pool
-        self.b3 = block(2 * w, 4 * w)  # 16x16 after pool
-        self.last_conv = nn.Conv2d(4 * w, 4 * w, 3, padding=1)  # 8x8 after pool
+        self.b1 = block(3, w)          
+        self.b2 = block(w, 2 * w)      
+        self.b3 = block(2 * w, 4 * w)  
+        self.last_conv = nn.Conv2d(4 * w, 4 * w, 3, padding=1) 
         self.bn4 = nn.BatchNorm2d(4 * w)
         self.fc = nn.Linear(4 * w, n_classes)
 
@@ -91,7 +75,6 @@ class SmallCNN(nn.Module):
         return self.fc(x.mean(dim=(2, 3)))
 
 
-# ------------------------------------------------------------- train/eval
 @torch.no_grad()
 def predict(model, x, device, bs=512):
     model.eval()
@@ -135,8 +118,6 @@ def train(model, x, y, device, epochs, bs, lr, seed):
 
 
 def swap_sensitivity(model, rows, x, y, device):
-    """On correctly classified images, re-render with every other texture.
-    Returns flip rate and mean drop in true-class probability."""
     p = predict(model, x, device)
     correct = (p.argmax(1) == y).nonzero().flatten().tolist()
     flips, drops, n = 0, [], 0
@@ -159,8 +140,8 @@ def run(args):
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     random.seed(args.seed)
-    torch.backends.cudnn.deterministic = True  
-    torch.backends.cudnn.benchmark = False    
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"device: {device}"
           + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else ""))
@@ -172,11 +153,15 @@ def run(args):
     train_rows = groups["train/biased"][: args.n_train]
 
     t0 = time.time()
-    tex = [control_texture(r) for r in train_rows] if args.model == "control" else None
-    xtr, ytr, _ = build_tensor(train_rows, tex)
     if args.model == "control":
-        match = {"circle": "stripes", "square": "dots", "triangle": "checker"}
-        p_match = np.mean([t == match[r["shape"]] for t, r in zip(tex, train_rows)])
+        tex = [control_texture(r) for r in train_rows]
+    elif args.p_match is not None:
+        tex = strength_textures(train_rows, args.p_match)
+    else:
+        tex = None
+    xtr, ytr, _ = build_tensor(train_rows, tex)
+    if tex is not None:
+        p_match = np.mean([t == MATCH[r["shape"]] for t, r in zip(tex, train_rows)])
     else:
         p_match = np.mean([int(r["bg_matches_shape"]) for r in train_rows])
     print(f"model={args.model}  n_train={len(train_rows)}  "
@@ -212,7 +197,9 @@ def run(args):
           f"mean true-class prob drop {s['mean_true_prob_drop']:.3f} ({s['n_swaps']} swaps)")
 
     os.makedirs(args.out, exist_ok=True)
-    tag = f"{args.model}_seed{args.seed}"
+    name = args.model if args.p_match is None else f"biased_p{round(args.p_match * 100):02d}"
+    results["model"] = name
+    tag = f"{name}_seed{args.seed}"
     torch.save(model.state_dict(), os.path.join(args.out, f"{tag}.pt"))
     with open(os.path.join(args.out, f"{tag}.json"), "w") as f:
         json.dump(results, f, indent=2)
@@ -240,7 +227,6 @@ def summarize(out):
                      f'{s["flip_rate"]:.3f} | {s["mean_true_prob_drop"]:.3f} | '
                      f'{r["sec_per_epoch"]:.1f} |')
 
-    # Rough cost: per-epoch time scaled to the full plan. Edit the plan to match yours.
     spe = float(np.mean([r["sec_per_epoch"] for r in res]))
     epochs = max(r["epochs"] for r in res)
     plan = {"main models (biased + control) x 3 seeds": 6,
@@ -268,6 +254,9 @@ if __name__ == "__main__":
     ap.add_argument("--width", type=int, default=32)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n_train", type=int, default=None, help="e.g. 5000 for the fallback")
+    ap.add_argument("--p-match", type=float, default=None,
+                    help="shortcut-strength ablation: training background/shape match rate "
+                         "(biased model only, e.g. 0.6); default uses the manifest's 0.9")
     ap.add_argument("--out", default="results/pilot")
     ap.add_argument("--summarize", action="store_true")
     a = ap.parse_args()
@@ -275,4 +264,5 @@ if __name__ == "__main__":
         summarize(a.out)
     else:
         assert a.model, "--model biased|control is required"
+        assert a.p_match is None or a.model == "biased", "--p-match applies to the biased model only"
         run(a)
