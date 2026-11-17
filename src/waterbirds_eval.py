@@ -1,24 +1,3 @@
-"""
-Evaluate auditors on Waterbirds: choose weights and thresholds on VAL, report on TEST.
-
-Inputs: waterbirds_audit CSVs for the biased and control models on val and test.
-Only correctly classified images are audited; ground truth = shortcut_reliant.
-
-Scores (higher = more likely shortcut-reliant)
-  confidence_only     1 - confidence
-  gradcam_only        1 - lift(Grad-CAM mass)       lift = (mass - area) / (1 - area), clipped
-  ig_<baseline>_only  1 - lift(IG mass)
-  saliency_only       1 - lift(Saliency mass)
-  swap_only           background_sensitivity (2 auditor swaps)
-  hybrid_fitted       logistic regression on [gradcam_only, swap_only], fit on val   (proposed)
-  swapfree_fitted     logistic regression on [gradcam_only, confidence_only], fit on val
-                      (what can be audited without any intervention)
-
-Usage:
-    python -m src.waterbirds_eval --biased-val A --biased-test B --control-val C --control-test D \
-        --out results/waterbirds
-"""
-
 import argparse
 import json
 import os
@@ -32,7 +11,7 @@ from src.audit_eval import best_threshold, bootstrap_ci, fit_logistic
 
 
 def lift(mass, area):
-    return ((mass - area) / (1 - area)).clip(0, 1).fillna(0.0)  # NaN (all-zero map) -> no evidence
+    return ((mass - area) / (1 - area)).clip(0, 1).fillna(0.0)  
 
 
 def add_scores(df):
@@ -46,8 +25,6 @@ def add_scores(df):
 
 
 def paired_bootstrap(y, a, b, rng, n_boot=2000):
-    """Difference (a - b) in AP and AUROC on the SAME resampled test images.
-    Returns point estimates, 95% CIs and a one-sided p-value: share of resamples where a <= b."""
     d_ap, d_auc = [], []
     n = len(y)
     for _ in range(n_boot):
@@ -135,7 +112,6 @@ def main():
     metrics = pd.DataFrame(rows)
     metrics.to_csv(os.path.join(a.out, "metrics_test.csv"), index=False)
 
-    # Paired comparisons on the same test images (pooled, and within the biased model only)
     pairs = PAIRED + [(s, "gradcam_only") for s in ig_scores]
     paired = []
     for sa, sb in pairs:
@@ -147,7 +123,6 @@ def main():
     paired = pd.DataFrame(paired)
     paired.to_csv(os.path.join(a.out, "paired_tests_test.csv"), index=False)
 
-    # Reliance and "correct and background-robust" rate, overall and per group, on test
     groups = []
     for (m, g), d in full["test"].groupby(["model", "group"]):
         c = d["correct"].astype(bool)
@@ -166,7 +141,6 @@ def main():
     groups = pd.DataFrame(groups)
     groups.to_csv(os.path.join(a.out, "reliance_by_group_test.csv"), index=False)
 
-    # Localization (chance-adjusted) per model and method, all audited test images
     loc = []
     for m, d in full["test"].groupby("model"):
         for col in ["foreground_mass", *[c for c in d.columns if c.startswith("ig_") and c.endswith("_mass")],
