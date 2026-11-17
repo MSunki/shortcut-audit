@@ -1,0 +1,15 @@
+comparison,scope,delta_AP,delta_AP_95CI,p_AP_not_better,delta_AUROC,delta_AUROC_95CI,p_AUROC_not_better
+hybrid_fitted vs swap_only,pooled,0.0001,"[-0.0000, 0.0003]",0.084,0.0001,"[-0.0000, 0.0001]",0.1265
+hybrid_fitted vs swap_only,within_biased,0.0002,"[0.0000, 0.0004]",0.009,0.0011,"[0.0001, 0.0022]",0.0135
+hybrid_fitted vs gradcam_only,pooled,0.1833,"[0.1647, 0.2016]",0.0,0.1917,"[0.1727, 0.2110]",0.0
+hybrid_fitted vs gradcam_only,within_biased,0.0122,"[0.0095, 0.0153]",0.0,0.0838,"[0.0689, 0.0997]",0.0
+swapfree_fitted vs gradcam_only,pooled,0.0543,"[0.0406, 0.0674]",0.0,0.0818,"[0.0687, 0.0953]",0.0
+swapfree_fitted vs gradcam_only,within_biased,-0.0063,"[-0.0128, -0.0007]",0.9865,-0.0205,"[-0.0489, 0.0065]",0.9255
+gradcam_only vs saliency_only,pooled,0.4908,"[0.4665, 0.5140]",0.0,0.2752,"[0.2480, 0.3046]",0.0
+gradcam_only vs saliency_only,within_biased,0.1751,"[0.1452, 0.2046]",0.0,0.5092,"[0.4474, 0.5655]",0.0
+gradcam_only vs ig_black_only,pooled,0.4734,"[0.4475, 0.4988]",0.0,0.2613,"[0.2312, 0.2907]",0.0
+gradcam_only vs ig_black_only,within_biased,0.1678,"[0.1425, 0.1948]",0.0,0.5463,"[0.4952, 0.5947]",0.0
+gradcam_only vs ig_blur_only,pooled,0.4527,"[0.4271, 0.4786]",0.0,0.2511,"[0.2228, 0.2798]",0.0
+gradcam_only vs ig_blur_only,within_biased,0.2017,"[0.1753, 0.2280]",0.0,0.6867,"[0.6645, 0.7084]",0.0
+gradcam_only vs ig_gray_only,pooled,0.2361,"[0.2021, 0.2669]",0.0,0.1731,"[0.1439, 0.2025]",0.0
+gradcam_only vs ig_gray_only,within_biased,0.0076,"[0.0025, 0.0131]",0.002,0.0348,"[0.0042, 0.0650]",0.011

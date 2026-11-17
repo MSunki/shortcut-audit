@@ -16,3 +16,19 @@ Stored on Google Drive: `shortcut-audit-runs/models_final/`. Trained determinist
 ## Earlier checkpoints (superseded)
 
 Weeks 2-4 used seed-0 checkpoints trained before training was deterministic. Two different seed-0 sets existed: week 3 (tag `week3`) used `biased_seed0.pt` sha256 5e49e39a..., week 4 (tag `week4`) used sha256 c5f990d4.... Their results are kept for the record only.
+
+## Shortcut-strength models (ablation)
+
+Stored on Google Drive: `shortcut-audit-runs/models_final/strength/`. Same deterministic training; only the training background/shape match rate differs.
+
+| file | sha256 |
+|---|---|
+| biased_p60_seed0.pt | 42171efe45c2f8c3b24faecb69718195675f32ff6e67ae6a853e51bd79ec3e02 |
+| biased_p60_seed1.pt | 0325d291bee6d2976f5332e4f427dd583b6e54c515dc40caa5439c0d0b56e485 |
+| biased_p60_seed2.pt | 149875e5a11d43bc66f63256fd29af812a9b8048a5ffdc74b942f3089dcfb9b1 |
+| biased_p75_seed0.pt | 47bbf11f60fef588ab3900692ba01da5364711a73e21ad07d6bbf7c6b2398943 |
+| biased_p75_seed1.pt | e20cabbef0ea11c62a3b09c0ef82018cda4f8359e6413f47ab841cf0f8188ba3 |
+| biased_p75_seed2.pt | a58c40a7fae13e6312f75f917b9fdbc6f91267fce5463e2ac707f5f0af1c475b |
+| biased_p97_seed0.pt | 6362feb195838efa49841c3e5323f643b7379c4362a2b9577989c75a2379e81c |
+| biased_p97_seed1.pt | af009529846e45bdbb3bafb08f1e8e26ed59dafcdb5484b37ddb85da942597e6 |
+| biased_p97_seed2.pt | 970635ae6b3872cc21420b436c453a35d5e4c8e28b1ded30cdc644b5a496a904 |

@@ -1,0 +1,94 @@
+{
+  "models": {
+    "biased": "biased_p60",
+    "control": "control"
+  },
+  "fit_and_thresholds_on": "all dev images (dev/weak, 60% background match)",
+  "report_on": "test (aligned + reversed)",
+  "audited": "correct predictions only",
+  "weights_dev": {
+    "hybrid_fitted": {
+      "features": [
+        "gradcam_only",
+        "swap_only"
+      ],
+      "coef": [
+        6.2809,
+        24.9433
+      ],
+      "intercept": -6.2067
+    },
+    "swapfree_fitted": {
+      "features": [
+        "gradcam_only",
+        "confidence_only"
+      ],
+      "coef": [
+        7.1192,
+        24.3024
+      ],
+      "intercept": -6.5583
+    },
+    "ablate_localization": {
+      "features": [
+        "swap_only"
+      ],
+      "coef": [
+        26.8089
+      ],
+      "intercept": -1.5908
+    },
+    "ablate_sensitivity": {
+      "features": [
+        "gradcam_only"
+      ],
+      "coef": [
+        8.3834
+      ],
+      "intercept": -6.2463
+    },
+    "ablate_rescaling": {
+      "features": [
+        "attribution_unscaled",
+        "swap_only"
+      ],
+      "coef": [
+        5.54,
+        25.102
+      ],
+      "intercept": -5.0699
+    }
+  },
+  "thresholds_dev": {
+    "confidence_only": 0.367855429649353,
+    "gradcam_only": 0.8720085688683438,
+    "saliency_only": 0.6489340206424717,
+    "swap_only": 0.1787307560443878,
+    "hybrid_fitted": 0.9663136948917533,
+    "swapfree_fitted": 0.9995983342916805
+  },
+  "label_counts": {
+    "biased/dev": {
+      "n_correct": 1998,
+      "reliant": 12
+    },
+    "biased/test": {
+      "n_correct": 1998,
+      "reliant": 11
+    },
+    "control/dev": {
+      "n_correct": 2000,
+      "reliant": 2
+    },
+    "control/test": {
+      "n_correct": 1996,
+      "reliant": 0
+    }
+  },
+  "max_gradcam_mass_difference_auditor_vs_attribution_scores": {
+    "biased_p60/dev": 0.0,
+    "biased_p60/test": 0.0,
+    "control/dev": 0.0,
+    "control/test": 0.0
+  }
+}

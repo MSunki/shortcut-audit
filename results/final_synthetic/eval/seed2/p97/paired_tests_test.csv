@@ -1,0 +1,2 @@
+comparison,scope,delta_AP,delta_AP_95CI,p_AP_not_better,delta_AUROC,delta_AUROC_95CI,p_AUROC_not_better
+hybrid_fitted vs swap_only,pooled,-0.0004,"[-0.0012, 0.0000]",0.69,-0.0005,"[-0.0012, 0.0000]",0.916

@@ -1,0 +1,15 @@
+comparison,scope,delta_AUROC_mean,delta_AUROC_sd,seeds_better_p05,n_seeds
+gradcam_only vs ig_black_only,pooled,0.2693,0.0629,3,3
+gradcam_only vs ig_black_only,within_biased,0.4923,0.1028,3,3
+gradcam_only vs ig_blur_only,pooled,0.2166,0.0405,3,3
+gradcam_only vs ig_blur_only,within_biased,0.6361,0.0549,3,3
+gradcam_only vs ig_gray_only,pooled,0.0784,0.0878,2,3
+gradcam_only vs ig_gray_only,within_biased,0.0258,0.0098,1,3
+gradcam_only vs saliency_only,pooled,0.258,0.0791,3,3
+gradcam_only vs saliency_only,within_biased,0.4458,0.067,3,3
+hybrid_fitted vs gradcam_only,pooled,0.238,0.0509,3,3
+hybrid_fitted vs gradcam_only,within_biased,0.1313,0.0442,3,3
+hybrid_fitted vs swap_only,pooled,-0.0002,0.0003,0,3
+hybrid_fitted vs swap_only,within_biased,0.0003,0.0007,1,3
+swapfree_fitted vs gradcam_only,pooled,0.1158,0.0393,3,3
+swapfree_fitted vs gradcam_only,within_biased,-0.1067,0.1093,0,3

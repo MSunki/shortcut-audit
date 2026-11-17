@@ -1,0 +1,5 @@
+model,env,n,accuracy,shortcut_reliant_among_correct,correct_and_robust_rate
+biased,aligned,1000,0.908,1.0,0.0
+biased,reversed,1000,0.064,1.0,0.0
+control,aligned,1000,1.0,0.001,0.999
+control,reversed,1000,0.998,0.001,0.997

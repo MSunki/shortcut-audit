@@ -1,0 +1,106 @@
+{
+  "models": {
+    "biased": "biased",
+    "control": "control"
+  },
+  "fit_and_thresholds_on": "all dev images (dev/weak, 60% background match)",
+  "report_on": "test (aligned + reversed)",
+  "audited": "correct predictions only",
+  "weights_dev": {
+    "hybrid_fitted": {
+      "features": [
+        "gradcam_only",
+        "swap_only"
+      ],
+      "coef": [
+        -0.2932,
+        16.9448
+      ],
+      "intercept": -2.9281
+    },
+    "swapfree_fitted": {
+      "features": [
+        "gradcam_only",
+        "confidence_only"
+      ],
+      "coef": [
+        3.4525,
+        15.3687
+      ],
+      "intercept": -3.3632
+    },
+    "ablate_localization": {
+      "features": [
+        "swap_only"
+      ],
+      "coef": [
+        16.9627
+      ],
+      "intercept": -3.1497
+    },
+    "ablate_sensitivity": {
+      "features": [
+        "gradcam_only"
+      ],
+      "coef": [
+        3.7183
+      ],
+      "intercept": -2.9854
+    },
+    "ablate_rescaling": {
+      "features": [
+        "attribution_unscaled",
+        "swap_only"
+      ],
+      "coef": [
+        0.5435,
+        16.9828
+      ],
+      "intercept": -3.4865
+    }
+  },
+  "thresholds_dev": {
+    "confidence_only": 0.011678636074066162,
+    "gradcam_only": 0.8867205590316931,
+    "ig_black_only": 0.9126439833590433,
+    "ig_blur_only": 0.864768485443711,
+    "ig_gray_only": 0.7995090774238238,
+    "saliency_only": 0.5990040173936866,
+    "swap_only": 0.1559909880161285,
+    "hybrid_equal": 0.4743765689439742,
+    "hybrid_fitted": 0.4361706623347501,
+    "swapfree_fitted": 0.47856165051043603,
+    "ablate_localization": 0.3766756790360572,
+    "ablate_sensitivity": 0.5773098582328723,
+    "ablate_rescaling": 0.5332832847172763,
+    "gradcam_d2_only": 0.8206084504944755,
+    "ig_black_d2_only": 0.8695545858389195,
+    "ig_blur_d2_only": 0.7365098540448292,
+    "ig_gray_d2_only": 0.6649313376488561,
+    "saliency_d2_only": 0.838615336471379
+  },
+  "label_counts": {
+    "biased/dev": {
+      "n_correct": 1477,
+      "reliant": 1301
+    },
+    "biased/test": {
+      "n_correct": 1265,
+      "reliant": 1059
+    },
+    "control/dev": {
+      "n_correct": 1999,
+      "reliant": 4
+    },
+    "control/test": {
+      "n_correct": 1996,
+      "reliant": 5
+    }
+  },
+  "max_gradcam_mass_difference_auditor_vs_attribution_scores": {
+    "biased/dev": 0.0,
+    "biased/test": 0.0,
+    "control/dev": 0.0,
+    "control/test": 0.0
+  }
+}

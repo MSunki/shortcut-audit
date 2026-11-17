@@ -1,0 +1,35 @@
+{
+  "model": "biased_p97",
+  "seed": 0,
+  "epochs": 8,
+  "n_train": 10000,
+  "train_p_match": 0.97,
+  "n_params": 241923,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "sec_per_epoch": 2.29010871052742,
+  "groups": {
+    "dev/weak": {
+      "n": 2000,
+      "accuracy": 0.6320000290870667,
+      "eval_sec": 0.14054656028747559
+    },
+    "test/aligned": {
+      "n": 1000,
+      "accuracy": 0.9089999794960022,
+      "eval_sec": 0.06777167320251465
+    },
+    "test/reversed": {
+      "n": 1000,
+      "accuracy": 0.07800000160932541,
+      "eval_sec": 0.06636166572570801
+    }
+  },
+  "swap_test_aligned": {
+    "n_swaps": 1818,
+    "flip_rate": 0.8987898789878987,
+    "mean_true_prob_drop": 0.8396579481095764,
+    "n_correct_source": 909,
+    "sec": 0.7671513557434082
+  }
+}

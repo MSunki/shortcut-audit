@@ -1,0 +1,13 @@
+{
+  "gpu": "Tesla T4",
+  "precision": "fp32",
+  "image_resolution": "64x64",
+  "gpu_minutes_by_step": {
+    "attr": 12.86,
+    "audit": 2.15,
+    "criterion": 6.38,
+    "train": 4.09
+  },
+  "gpu_hours_total": 0.425,
+  "peak_gpu_mem_mb": 601.9
+}
