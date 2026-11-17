@@ -45,6 +45,30 @@ def add_scores(df):
     return df
 
 
+def paired_bootstrap(y, a, b, rng, n_boot=2000):
+    """Difference (a - b) in AP and AUROC on the SAME resampled test images.
+    Returns point estimates, 95% CIs and a one-sided p-value: share of resamples where a <= b."""
+    d_ap, d_auc = [], []
+    n = len(y)
+    for _ in range(n_boot):
+        i = rng.integers(0, n, n)
+        if y[i].min() == y[i].max():
+            continue
+        d_ap.append(average_precision_score(y[i], a[i]) - average_precision_score(y[i], b[i]))
+        d_auc.append(roc_auc_score(y[i], a[i]) - roc_auc_score(y[i], b[i]))
+    d_ap, d_auc = np.array(d_ap), np.array(d_auc)
+    return {"delta_AP": round(average_precision_score(y, a) - average_precision_score(y, b), 4),
+            "delta_AP_95CI": f"[{np.percentile(d_ap, 2.5):.4f}, {np.percentile(d_ap, 97.5):.4f}]",
+            "p_AP_not_better": round(float((d_ap <= 0).mean()), 4),
+            "delta_AUROC": round(roc_auc_score(y, a) - roc_auc_score(y, b), 4),
+            "delta_AUROC_95CI": f"[{np.percentile(d_auc, 2.5):.4f}, {np.percentile(d_auc, 97.5):.4f}]",
+            "p_AUROC_not_better": round(float((d_auc <= 0).mean()), 4)}
+
+
+PAIRED = [("hybrid_fitted", "swap_only"), ("hybrid_fitted", "gradcam_only"),
+          ("swapfree_fitted", "gradcam_only"), ("gradcam_only", "saliency_only")]
+
+
 def load(path, model):
     df = pd.read_csv(path)
     df["model"] = model
@@ -111,6 +135,18 @@ def main():
     metrics = pd.DataFrame(rows)
     metrics.to_csv(os.path.join(a.out, "metrics_test.csv"), index=False)
 
+    # Paired comparisons on the same test images (pooled, and within the biased model only)
+    pairs = PAIRED + [(s, "gradcam_only") for s in ig_scores]
+    paired = []
+    for sa, sb in pairs:
+        for scope, sel in (("pooled", np.ones(len(yT), bool)), ("within_biased", bias)):
+            if 0 < yT[sel].sum() < sel.sum():
+                paired.append({"comparison": f"{sa} vs {sb}", "scope": scope,
+                               **paired_bootstrap(yT[sel], test[sa].values[sel], test[sb].values[sel],
+                                                  np.random.default_rng(1))})
+    paired = pd.DataFrame(paired)
+    paired.to_csv(os.path.join(a.out, "paired_tests_test.csv"), index=False)
+
     # Reliance and "correct and background-robust" rate, overall and per group, on test
     groups = []
     for (m, g), d in full["test"].groupby(["model", "group"]):
@@ -157,6 +193,8 @@ def main():
     print("Label counts (correct predictions):", json.dumps(counts))
     print("\nTest comparison (weights and thresholds chosen on val):")
     print(metrics.to_string(index=False))
+    print("\nPaired bootstrap on the same test images (delta = first minus second):")
+    print(paired.to_string(index=False))
     print("\nReliance by group (test):")
     print(groups.to_string(index=False))
     print("\nLocalization (test):")
