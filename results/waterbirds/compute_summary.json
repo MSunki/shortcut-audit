@@ -1,11 +1,11 @@
 {
   "gpu": "Tesla T4",
-  "arch": "resnet18",
+  "arch": "resnet50",
   "input": "224x224",
   "train_precision": "fp16 autocast",
   "audit_precision": "fp32",
-  "train_minutes_total": 5.2,
-  "audit_minutes_total": 5.2,
-  "peak_gpu_mem_mb": 1162.4,
-  "gpu_hours_total": 0.17
+  "train_minutes_total": 30.9,
+  "audit_minutes_total": 105.4,
+  "peak_gpu_mem_mb": 3149.7,
+  "gpu_hours_total": 2.27
 }

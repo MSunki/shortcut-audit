@@ -1,0 +1,5 @@
+model,split,accuracy,worst_group
+biased,val,0.861 ± 0.011,0.541 ± 0.039
+biased,test,0.874 ± 0.009,0.62 ± 0.019
+control,val,0.95 ± 0.001,0.837 ± 0.004
+control,test,0.954 ± 0.001,0.865 ± 0.006

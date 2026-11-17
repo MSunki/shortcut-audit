@@ -1,0 +1,11 @@
+model,method,mean_mass,mean_mask_area,mean_adjusted_localization
+biased,gradcam,0.275,0.131,0.181
+biased,ig_black,0.334,0.131,0.239
+biased,ig_gray,0.329,0.131,0.233
+biased,ig_blur,0.369,0.131,0.276
+biased,saliency,0.306,0.131,0.206
+control,gradcam,0.32,0.131,0.224
+control,ig_black,0.362,0.131,0.271
+control,ig_gray,0.36,0.131,0.269
+control,ig_blur,0.411,0.131,0.325
+control,saliency,0.344,0.131,0.251

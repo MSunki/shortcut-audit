@@ -1,0 +1,65 @@
+{
+  "fit_and_thresholds_on": "val (balanced subset)",
+  "report_on": "test (balanced subset)",
+  "audited": "correct predictions only",
+  "inputs": {
+    "biased_val": "/content/drive/MyDrive/shortcut-audit-runs/waterbirds/audits/wb_biased_resnet50_seed0_val.csv",
+    "biased_test": "/content/drive/MyDrive/shortcut-audit-runs/waterbirds/audits/wb_biased_resnet50_seed0_test.csv",
+    "control_val": "/content/drive/MyDrive/shortcut-audit-runs/waterbirds/audits/wb_control_resnet50_seed0_val.csv",
+    "control_test": "/content/drive/MyDrive/shortcut-audit-runs/waterbirds/audits/wb_control_resnet50_seed0_test.csv",
+    "out": "/content/drive/MyDrive/shortcut-audit-runs/waterbirds/eval/resnet50/seed0"
+  },
+  "weights_val": {
+    "hybrid_fitted": {
+      "features": [
+        "gradcam_only",
+        "swap_only"
+      ],
+      "coef": [
+        4.0756,
+        7.8981
+      ],
+      "intercept": -4.2711
+    },
+    "swapfree_fitted": {
+      "features": [
+        "gradcam_only",
+        "confidence_only"
+      ],
+      "coef": [
+        7.4837,
+        2.6357
+      ],
+      "intercept": -6.3135
+    }
+  },
+  "thresholds_val": {
+    "confidence_only": 0.016169607639312855,
+    "gradcam_only": 0.8883679088377426,
+    "ig_black_only": 0.7799231223211491,
+    "ig_blur_only": 0.6469914545899111,
+    "ig_gray_only": 0.3765796782372306,
+    "saliency_only": 0.7058449351656078,
+    "swap_only": 0.1603897213935852,
+    "hybrid_fitted": 0.5833997637086935,
+    "swapfree_fitted": 0.5898081982782173
+  },
+  "label_counts": {
+    "biased/val": {
+      "n_correct": 436,
+      "reliant": 115
+    },
+    "control/val": {
+      "n_correct": 489,
+      "reliant": 32
+    },
+    "biased/test": {
+      "n_correct": 1006,
+      "reliant": 265
+    },
+    "control/test": {
+      "n_correct": 1114,
+      "reliant": 82
+    }
+  }
+}

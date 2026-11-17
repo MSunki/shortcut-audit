@@ -1,0 +1,102 @@
+{
+  "model": "biased",
+  "arch": "resnet50",
+  "seed": 2,
+  "epochs": 8,
+  "n_train": 4792,
+  "train_label_background_match": 0.9503,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "batch_size": 64,
+  "amp": true,
+  "train_minutes": 4.88,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.2563,
+      "train_acc": 0.8984,
+      "sec": 37.5,
+      "val_acc": 0.7665,
+      "val_worst_group": 0.2782
+    },
+    {
+      "epoch": 2,
+      "loss": 0.1025,
+      "train_acc": 0.9647,
+      "sec": 37.5,
+      "val_acc": 0.829,
+      "val_worst_group": 0.3609
+    },
+    {
+      "epoch": 3,
+      "loss": 0.0812,
+      "train_acc": 0.9723,
+      "sec": 36.9,
+      "val_acc": 0.8365,
+      "val_worst_group": 0.5414
+    },
+    {
+      "epoch": 4,
+      "loss": 0.0619,
+      "train_acc": 0.9795,
+      "sec": 36.0,
+      "val_acc": 0.8332,
+      "val_worst_group": 0.594
+    },
+    {
+      "epoch": 5,
+      "loss": 0.0541,
+      "train_acc": 0.9829,
+      "sec": 37.3,
+      "val_acc": 0.8499,
+      "val_worst_group": 0.5639
+    },
+    {
+      "epoch": 6,
+      "loss": 0.046,
+      "train_acc": 0.9848,
+      "sec": 35.6,
+      "val_acc": 0.8574,
+      "val_worst_group": 0.5639
+    },
+    {
+      "epoch": 7,
+      "loss": 0.0455,
+      "train_acc": 0.9854,
+      "sec": 35.3,
+      "val_acc": 0.8524,
+      "val_worst_group": 0.5865
+    },
+    {
+      "epoch": 8,
+      "loss": 0.0459,
+      "train_acc": 0.9842,
+      "sec": 36.9,
+      "val_acc": 0.8499,
+      "val_worst_group": 0.5865
+    }
+  ],
+  "gpu": "Tesla T4",
+  "peak_gpu_mem_mb": 3149.7,
+  "torch": "2.14.1+cu130",
+  "val": {
+    "accuracy": 0.8499,
+    "worst_group_accuracy": 0.5865,
+    "group_accuracy": {
+      "landbird_land": 0.9957,
+      "landbird_water": 0.7511,
+      "waterbird_land": 0.5865,
+      "waterbird_water": 0.9474
+    }
+  },
+  "test": {
+    "accuracy": 0.8636,
+    "worst_group_accuracy": 0.6417,
+    "group_accuracy": {
+      "landbird_land": 0.9951,
+      "landbird_water": 0.775,
+      "waterbird_land": 0.6417,
+      "waterbird_water": 0.9346
+    }
+  }
+}
