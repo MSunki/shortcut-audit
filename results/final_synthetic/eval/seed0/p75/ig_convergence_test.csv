@@ -1,0 +1,7 @@
+model,baseline,median_rel_error,p95_rel_error,share_above_5pct
+biased,black,0.0129,0.0527,0.055
+biased,gray,,,0.0
+biased,blur,,,0.0
+control,black,0.0078,0.2081,0.178
+control,gray,0.0075,0.0354,0.017
+control,blur,0.0056,0.0575,0.06

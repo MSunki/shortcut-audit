@@ -1,0 +1,67 @@
+{
+  "frozen_on": "2026-11-17T14:32:06.422144-05:00",
+  "manifest_sha256_prefix": "23d83918aa49beda",
+  "models": {
+    "main": [
+      "biased",
+      "control"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "checkpoints": {
+      "biased_seed0.pt": "0495079ca8639f5fd09af15236e416eee4401ef57e0e5079684df19c67fcfb61",
+      "control_seed0.pt": "6cac1809053f099ddfcb1ed2407c16c567edd17024b181a1a008db10c4da52a0",
+      "biased_seed1.pt": "70e79f4383b857c1c15198cad417caf0a24054b7237bed6e69078bf3bd363dfb",
+      "control_seed1.pt": "5e9058b48ab9d0c3d3de6b1d023b9ca2a481310353a471a25f8a5ac43b1e3004",
+      "biased_seed2.pt": "50158fdb88f19dc5c99c08257aa4cd35b62d0fd9de094dda3efaad9371c5dfbe",
+      "control_seed2.pt": "077202c330798466903d53ea0f0c41b2619e87c23b6f7c4fd61849929133030e"
+    },
+    "shortcut_strength_ablation": {
+      "train_match_rates_percent": [
+        60,
+        75,
+        97,
+        90
+      ],
+      "epochs": 8,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "audited": "correctly classified images only",
+  "ground_truth": {
+    "criterion": "shortcut-reliant if any of 14 object-preserving background swaps (2 other textures x 7 texture phases, excluding the image's own phase) changes the prediction, or the true-class probability drops by more than 0.5"
+  },
+  "auditor_features": [
+    "confidence",
+    "Grad-CAM foreground mass (chance-adjusted)",
+    "2-swap background sensitivity"
+  ],
+  "attribution_methods": {
+    "gradcam": "last_conv",
+    "integrated_gradients": {
+      "baselines": [
+        "black",
+        "gray",
+        "blur"
+      ],
+      "steps": 32
+    },
+    "saliency": "absolute input gradient",
+    "mask_dilation_px": [
+      0,
+      1,
+      2
+    ]
+  },
+  "proposed_auditor": "logistic regression on [Grad-CAM risk, swap sensitivity], class-balanced, C=1",
+  "fitting_and_thresholds": "all dev images (dev/weak); threshold = F1-maximising on dev",
+  "reporting": "test split, overall and per environment (aligned, reversed); AUROC, AP, F1, control flag rate, AUROC within the biased model; bootstrap 95% CIs; paired bootstrap tests; mean and SD over seeds",
+  "not_tuned_on_test": true
+}

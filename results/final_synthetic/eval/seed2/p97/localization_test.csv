@@ -1,0 +1,11 @@
+model,method,adjusted_localization_d0,adjusted_localization_d1,adjusted_localization_d2
+biased,gradcam,0.161,0.179,0.196
+biased,ig_black,0.003,0.012,0.019
+biased,ig_gray,0.0,0.0,0.0
+biased,ig_blur,0.0,0.0,0.0
+biased,saliency,0.073,0.139,0.176
+control,gradcam,0.253,0.312,0.371
+control,ig_black,0.019,0.04,0.056
+control,ig_gray,0.267,0.367,0.425
+control,ig_blur,0.062,0.158,0.228
+control,saliency,0.067,0.127,0.172
