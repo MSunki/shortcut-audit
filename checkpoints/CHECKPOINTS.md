@@ -1,6 +1,6 @@
 # Checkpoints
 
-## Final models (use these for all final results)
+## Final models 
 
 Stored on Google Drive: `shortcut-audit-runs/models_final/`. Trained deterministically (cuDNN deterministic, CUBLAS_WORKSPACE_CONFIG=:4096:8), 8 epochs, torch 2.14.1+cu130, Tesla T4. Retraining the same seed reproduces identical weights (checked).
 
