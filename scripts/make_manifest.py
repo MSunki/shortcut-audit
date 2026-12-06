@@ -1,15 +1,15 @@
 """
-Build and freeze the split manifest for the shape/background-shortcut project.
+build and freeze the split manifest for the shape/background-shortcut project.
 
-Run once, before any training:
+running once, before any training:
     python make_manifest.py --out data/manifest
 
-Outputs:
+outputs:
     manifest.csv           one row per image, with every generation parameter
     manifest_summary.json  config, seed ranges, class balance, actual correlations,
                            and a SHA-256 of manifest.csv (so you can prove it never changed)
 
-The image generator later reads manifest.csv and renders each row deterministically.
+the image generator later reads manifest.csv and renders each row deterministically.
 """
 
 import argparse
@@ -20,59 +20,40 @@ import os
 import random
 from collections import Counter, defaultdict
 
-# --------------------------------------------------------------------------
-# 1. Configuration: decide everything here, before generating anything.
-# --------------------------------------------------------------------------
 IMG_SIZE = 64
 SHAPES = ["circle", "square", "triangle"]
 TEXTURES = ["stripes", "dots", "checker"]
 
-# The shortcut: each shape has one "matching" background texture.
 MATCH = {"circle": "stripes", "square": "dots", "triangle": "checker"}
 
-SIZE_RANGE = (10, 22)  # shape "radius" in pixels (half-width for squares/triangles)
+SIZE_RANGE = (10, 22)  
 
-# Each split/environment: number of images, P(background matches shape), seed start.
-# Seed ranges are disjoint by construction and checked below.
 SPLITS = [
-    # split,  env,        n,      p_match, seed_start
     ("train", "biased",   10_000, 0.90,    100_000),
     ("dev",   "weak",      2_000, 0.60,    200_000),
     ("test",  "aligned",   1_000, 0.90,    300_000),
     ("test",  "reversed",  1_000, 0.00,    310_000),
 ]
 
-# Separate seed for *assigning* labels/backgrounds, so that the assignment does
-# not reuse any per-image generation seed.
 ASSIGNMENT_SEED = 12345
 
 
-# --------------------------------------------------------------------------
-# 2. Per-image parameters, drawn from that image's own seed.
-# --------------------------------------------------------------------------
 def sample_image_params(seed):
     rng = random.Random(seed)
     size = rng.randint(*SIZE_RANGE)
-    margin = size + 2                      # keep the whole shape inside the image
+    margin = size + 2                      
     cx = rng.randint(margin, IMG_SIZE - 1 - margin)
     cy = rng.randint(margin, IMG_SIZE - 1 - margin)
-    # Foreground color: saturated random RGB. Backgrounds should be rendered in
-    # grayscale so color carries no label information.
     fg = [rng.randint(60, 255) for _ in range(3)]
-    fg[rng.randrange(3)] = rng.randint(0, 60)  # force some saturation
+    fg[rng.randrange(3)] = rng.randint(0, 60)  
     fg_hex = "#{:02x}{:02x}{:02x}".format(*fg)
-    rotation = rng.uniform(0, 360)        # irrelevant for circles; varies squares/triangles
-    texture_phase = rng.randint(0, 7)      # shifts stripes/dots so backgrounds vary
+    rotation = rng.uniform(0, 360)       
+    texture_phase = rng.randint(0, 7)      
     return dict(size=size, cx=cx, cy=cy, fg_color=fg_hex,
                 rotation=round(rotation, 2), texture_phase=texture_phase)
 
 
-# --------------------------------------------------------------------------
-# 3. Label + background assignment with exact class balance and exact p_match.
-# --------------------------------------------------------------------------
 def assign_labels_and_backgrounds(n, p_match, rng):
-    # 10,000 isn't divisible by 3, so spread the remainder over the first classes
-    # (e.g. 3334/3333/3333). Record the result in the summary.
     rows = []
     for c, shape in enumerate(SHAPES):
         per_class = n // len(SHAPES) + (1 if c < n % len(SHAPES) else 0)
@@ -91,7 +72,6 @@ def build(out_dir):
     os.makedirs(out_dir, exist_ok=True)
     assign_rng = random.Random(ASSIGNMENT_SEED)
 
-    # Check seed ranges are disjoint before doing anything else.
     ranges = [(s, e, start, start + n - 1) for s, e, n, _, start in SPLITS]
     for i, a in enumerate(ranges):
         for b in ranges[i + 1:]:
@@ -116,16 +96,13 @@ def build(out_dir):
                 mask_path=f"masks/{image_id}.png",
             ))
 
-    # Write the manifest.
     csv_path = os.path.join(out_dir, "manifest.csv")
     with open(csv_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
 
-    # ----------------------------------------------------------------------
-    # 4. Verify and summarize from the file itself, not from the config.
-    # ----------------------------------------------------------------------
+
     with open(csv_path) as f:
         loaded = list(csv.DictReader(f))
 
