@@ -26,17 +26,39 @@ The project has eight parts. Each one maps to specific files in the repository.
 
 ## Repository layout
 
+\## Repository layout
+
+
+
 ```
+
 data/manifest/     frozen synthetic split: manifest.csv and manifest\_summary.json
+
+data/first\_start/  outputs of the week-1 feasibility pilot
+
 scripts/           manifest builder, week-1 pilot, week-4 attribution comparison, run timer
+
 src/               project code (see the breakdown above)
+
 notebooks/         TML\_CPWE\_final.ipynb (synthetic study), TML\_CPWE\_waterbirds.ipynb (Waterbirds study)
+
 configs/           final\_protocol.json and week-3 settings
-checkpoints/       checkpoint fingerprints and the small synthetic models
-results/           final results for both studies (CSV and figures), plus week-3 results
-refs/DCP/          reference code from the Beyond Accuracy paper; not part of our implementation
+
+checkpoints/       checkpoint fingerprints and the small synthetic models (checkpoints/synthetic/)
+
+results/           final\_synthetic/ and waterbirds/ hold the final results (CSV and figures);
+
+&#x20;                  models\_final/ holds training summaries of the final models; audit\_dev/,
+
+&#x20;                  week3/ and attribution\_comparison/ are earlier milestone results
+
 requirements.txt   Python dependencies
+
 ```
+
+
+
+The Beyond Accuracy reference code was read for background only and is not included.
 
 ## Setup
 
@@ -53,7 +75,7 @@ pip install -r requirements.txt
 All final models were trained deterministically. Set the following before training:
 
 ```bash
-export CUBLAS\_WORKSPACE\_CONFIG=:4096:8      
+export CUBLAS\\\_WORKSPACE\\\_CONFIG=:4096:8      
 ```
 
 ## Data
@@ -72,8 +94,8 @@ No download is required for this, Images are rendered from data/manifest/manifes
 To confirm the manifest is unchanged, rebuild it and compare fingerprints. The SHA-256 of manifest.csv should begin with 23d83918aa49beda.
 
 ```bash
-python scripts/make\_manifest.py --out data/manifest\_check
-python -c "import hashlib; print(hashlib.sha256(open('data/manifest\_check/manifest.csv','rb').read()).hexdigest()\[:16])"
+python scripts/make\\\_manifest.py --out data/manifest\\\_check
+python -c "import hashlib; print(hashlib.sha256(open('data/manifest\\\_check/manifest.csv','rb').read()).hexdigest()\\\[:16])"
 ```
 
 ### Waterbirds
@@ -85,9 +107,9 @@ A publicly available version on Hugging Face (salman53/waterbirds) provides the 
 The following trains a small biased model for 2 epochs, audits 300 development images and computes their ground-truth labels.
 
 ```bash
-python -m src.train\_pilot --model biased --epochs 2 --n\_train 2000 --seed 0 --out demo/models
-python -m src.grad\_cam\_auditor --checkpoint demo/models/biased\_seed0.pt --split dev --limit 300 --out demo/audit
-python -m src.shortcut\_criterion --checkpoint demo/models/biased\_seed0.pt --ids demo/audit/dev\_audit\_scores.csv --threshold 0.5 --out demo/criterion.csv
+python -m src.train\\\_pilot --model biased --epochs 2 --n\\\_train 2000 --seed 0 --out demo/models
+python -m src.grad\\\_cam\\\_auditor --checkpoint demo/models/biased\\\_seed0.pt --split dev --limit 300 --out demo/audit
+python -m src.shortcut\\\_criterion --checkpoint demo/models/biased\\\_seed0.pt --ids demo/audit/dev\\\_audit\\\_scores.csv --threshold 0.5 --out demo/criterion.csv
 ```
 
 demo/audit/dev\_audit\_scores.csv contains the auditor features for each image, and demo/criterion.csv contains the ground-truth label. To use a trained model instead, pass checkpoints/synthetic/biased\_seed0.pt as the checkpoint.
@@ -99,7 +121,7 @@ Synthetic study: open notebooks/TML\_CPWE\_final.ipynb in Google Colab and selec
 The final tables and figures can be regenerated from the saved results:
 
 ```bash
-python -m src.aggregate\_results --eval-dir results/final\_synthetic/eval --seeds 0 1 2 --strengths 60 75 97 --out results/final\_synthetic/summary\_regenerated
+python -m src.aggregate\\\_results --eval-dir results/final\\\_synthetic/eval --seeds 0 1 2 --strengths 60 75 97 --out results/final\\\_synthetic/summary\\\_regenerated
 ```
 
 Waterbirds study: open notebooks/TML\_CPWE\_waterbirds.ipynb and select Run all (about 2.3 GPU hours on a T4). Settings: ResNet-50, 3 seeds, 8 epochs, a balanced validation subset of 532 images and a balanced test subset of 1,200 images (300 per group). Results are saved to results/waterbirds/.
@@ -160,7 +182,7 @@ All code in src/ and scripts/ was written by us, apart from calls to the librari
 |Hugging Face datasets, salman53/waterbirds|Source copy of Waterbirds images and labels|See the dataset card|
 |CUB-200-2011 (Wah et al., 2011)|Bird photographs and segmentation masks|Research and non-commercial use only|
 |Waterbirds (Sagawa et al., ICLR 2020)|Benchmark definition and splits|See the original release|
-|refs/DCP (Beyond Accuracy, Li et al., NeurIPS 2024)|Read for background only; no code used|See its repository|
+|(Beyond Accuracy, Li et al., NeurIPS 2024)|Read for background only; no code used|See its repository|
 
 The Waterbirds models start from ImageNet-pretrained weights, and CUB images may overlap with ImageNet. We therefore make no claim that the Waterbirds results are free of that overlap.
 
